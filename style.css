@@ -679,3 +679,20 @@ h1, h2, h3, .marca-nome {
         border-radius: 50%;
     }
 }
+/* Banner de presença/alcance antes de "Nossa Linha Profissional" */
+.banner-alcance {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 44px;
+}
+
+.banner-alcance img {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    border-radius: var(--raio-lg);
+    box-shadow: var(--sombra-hover);
+    border: 1px solid var(--borda-fina);
+}
+
