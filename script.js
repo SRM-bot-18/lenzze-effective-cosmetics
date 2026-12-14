@@ -2,7 +2,7 @@
 // CONFIGURAÇÃO PRINCIPAL — L'ENZZE EFFECTIVE COSMETICS
 // ==========================================================================
 
-const TELEFONE_WHATSAPP = "559991624788"; // 55 + DDD + Número
+const TELEFONE_WHATSAPP = "5599999999999"; // 55 + DDD + Número
 
 const ICONE_WHATSAPP = `
     <svg class="wpp-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -95,14 +95,14 @@ function abrirWhatsapp(mensagem) {
 function pedirProduto(nomeProduto) {
     const mensagem =
         `Olá! Sou profissional cabeleireiro(a) e tenho interesse no produto *${nomeProduto}* ` +
-        `da *L'Enzze Effective Cosmetics*. Poderia me passar valores e condições para salão?`;
+        `da *L'enzze Effective Cosmetics*. Poderia me passar valores e condições para salão?`;
 
     abrirWhatsapp(mensagem);
 }
 
 function falarComConsultor() {
     const mensagem =
-        `Olá! Gostaria de falar com um consultor da *L'Enzze Effective Cosmetics* ` +
+        `Olá! Gostaria de falar com um consultor da *L'enzze Effective Cosmetics* ` +
         `sobre a linha profissional e atendimento para salão.`;
 
     abrirWhatsapp(mensagem);
@@ -200,10 +200,21 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Controle de áudio do vídeo de introdução
+    const videoIntro = document.getElementById("video-intro");
+    const btnSomVideo = document.getElementById("btn-som-video");
+
+    if (videoIntro && btnSomVideo) {
+        btnSomVideo.addEventListener("click", () => {
+            videoIntro.muted = !videoIntro.muted;
+            btnSomVideo.textContent = videoIntro.muted ? "🔇 Ativar som" : "🔊 Silenciar";
+        });
+    }
+
     // Ano automático no rodapé
     const footerCopy = document.querySelector(".footer-copy p");
     if (footerCopy) {
         const anoAtual = new Date().getFullYear();
-        footerCopy.innerHTML = `&copy; ${anoAtual} L'Enzze Effective Cosmetics. Todos os direitos reservados.`;
+        footerCopy.innerHTML = `&copy; ${anoAtual} L'enzze Effective Cosmetics. Todos os direitos reservados.`;
     }
 });
