@@ -2,7 +2,7 @@
    CONFIGURAÇÃO PRINCIPAL — L'ENZZE EFFECTIVE COSMETICS
    ========================================================================== */
 // Número oficial no formato DDI + DDD + número (apenas dígitos).
-const TELEFONE_WHATSAPP = "5599991624788";
+const TELEFONE_WHATSAPP = "559991624788";
 
 const NOMES_CATEGORIAS = {
     tratamento: "Tratamento",
