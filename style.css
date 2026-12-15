@@ -340,6 +340,11 @@ h1, h2, h3, .marca-nome {
     margin-bottom: 44px;
 }
 
+/* Esconde o vídeo quando há busca ativa ou categoria específica selecionada */
+.vitrine-video-box.oculto-na-busca {
+    display: none;
+}
+
 .video-frame {
     position: relative;
     width: 100%;
