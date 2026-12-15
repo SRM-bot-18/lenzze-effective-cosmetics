@@ -1,9 +1,8 @@
 /* ==========================================================================
    CONFIGURAÇÃO PRINCIPAL — L'ENZZE EFFECTIVE COSMETICS
    ========================================================================== */
-// Substitua pelo número oficial no formato DDI + DDD + número (apenas dígitos).
-// Exemplo para Maranhão/Brasil: "5599999999999"
-const TELEFONE_WHATSAPP = "9991624788";
+// Número oficial no formato DDI + DDD + número (apenas dígitos).
+const TELEFONE_WHATSAPP = "5599991624788";
 
 const NOMES_CATEGORIAS = {
     tratamento: "Tratamento",
@@ -76,6 +75,7 @@ const botoesFiltro = document.querySelectorAll(".filtro-btn");
 const campoBuscaEl = document.getElementById("campo-busca");
 const videoIntroEl = document.getElementById("video-intro");
 const btnSomVideoEl = document.getElementById("btn-som-video");
+const vitrineVideoBoxEl = document.querySelector(".vitrine-video-box");
 
 let categoriaAtiva = "todos";
 let termoBusca = "";
@@ -101,7 +101,7 @@ function solicitarProduto(nomeProduto, volume) {
 }
 
 /* ==========================================================================
-   CONTROLE DE SOM DO VÍDEO
+   CONTROLE DE SOM E VISIBILIDADE DO VÍDEO
    ========================================================================== */
 if (videoIntroEl && btnSomVideoEl) {
     btnSomVideoEl.addEventListener("click", () => {
@@ -116,6 +116,22 @@ if (videoIntroEl && btnSomVideoEl) {
     });
 }
 
+function atualizarVisibilidadeVideo(haBuscaOuFiltroAtivo) {
+    if (!vitrineVideoBoxEl) return;
+
+    if (haBuscaOuFiltroAtivo) {
+        vitrineVideoBoxEl.classList.add("oculto-na-busca");
+        if (videoIntroEl && !videoIntroEl.paused) {
+            videoIntroEl.pause();
+        }
+    } else {
+        vitrineVideoBoxEl.classList.remove("oculto-na-busca");
+        if (videoIntroEl && videoIntroEl.paused) {
+            videoIntroEl.play().catch(() => {});
+        }
+    }
+}
+
 /* ==========================================================================
    RENDERIZAÇÃO E FILTRAGEM DOS PRODUTOS
    ========================================================================== */
@@ -123,6 +139,10 @@ function renderizarProdutos() {
     if (!listaProdutosEl) return;
 
     const buscaNormalizada = termoBusca.trim().toLowerCase();
+    const haBuscaOuFiltroAtivo =
+        categoriaAtiva !== "todos" || Boolean(buscaNormalizada);
+
+    atualizarVisibilidadeVideo(haBuscaOuFiltroAtivo);
 
     const produtosFiltrados = PRODUTOS.filter((produto) => {
         const correspondeCategoria =
