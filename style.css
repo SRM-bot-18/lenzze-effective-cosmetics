@@ -76,10 +76,13 @@ h1, h2, h3, .marca-nome {
 }
 
 .logo-img {
-    height: 46px;
-    width: auto;
-    object-fit: contain;
-    border-radius: 6px;
+    height: 48px;
+    width: 48px;
+    object-fit: cover;
+    object-position: center 42%;
+    border-radius: 10px;
+    border: 1px solid rgba(13, 115, 71, 0.22);
+    flex-shrink: 0;
 }
 
 .logo-texto {
@@ -254,22 +257,6 @@ h1, h2, h3, .marca-nome {
    ========================================================================== */
 .produtos-section {
     padding: 80px 0;
-}
-
-.banner-alcance {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 44px;
-}
-
-.banner-alcance img {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    display: block;
-    border-radius: var(--raio-lg);
-    box-shadow: var(--sombra-hover);
-    border: 1px solid var(--borda-fina);
 }
 
 .section-header {
