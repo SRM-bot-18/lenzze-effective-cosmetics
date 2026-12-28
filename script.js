@@ -8,61 +8,23 @@ const NOMES_CATEGORIAS = {
     tratamento: "Tratamento",
     alinhamento: "Alinhamento",
     descolorante: "Descolorante",
-    finalizadores: "Finalizadores"
+    finalizadores: "Finalizadores",
+    matizadores: "Matizadores",
+    coloracao: "Coloração",
+    outros: "Outros"
 };
 
 /* ==========================================================================
-   CATÁLOGO DE PRODUTOS
-   Coloque as fotos dos produtos dentro da pasta "Img/" (com "I" maiúsculo)
-   e aponte o campo "imagem" para cada arquivo correspondente.
+   FALLBACK LOCAL (caso produtos.json não carregue fora de servidor HTTP)
    ========================================================================== */
-const PRODUTOS = [
+const PRODUTOS_FALLBACK = [
     {
         id: 1,
-        nome: "Máscara Reconstrutora Intensiva",
+        codigo: "PR005",
+        nome: "Argila Terapia Capilar",
         categoria: "tratamento",
-        volume: "1kg",
-        descricao: "Reposição de massa e aminoácidos para fios danificados por processos químicos. Devolve resistência, maciez e brilho.",
-        imagem: "Img/lenzze02.jpg"
-    },
-    {
-        id: 2,
-        nome: "Selagem Térmica Orgânica",
-        categoria: "alinhamento",
-        volume: "1L",
-        descricao: "Alinhamento capilar de alta performance com redução de volume, controle de frizz e selagem prolongada da cutícula.",
-        imagem: "Img/lenzze02.jpg"
-    },
-    {
-        id: 3,
-        nome: "Pó Descolorante Ultra Rápido",
-        categoria: "descolorante",
-        volume: "500g",
-        descricao: "Abertura de tons uniforme e progressiva com tecnologia protetora para mechas, luzes e técnicas de clareamento.",
-        imagem: "Img/lenzze02.jpg"
-    },
-    {
-        id: 4,
-        nome: "Óleo Reparador de Pontas",
-        categoria: "finalizadores",
-        volume: "60ml",
-        descricao: "Finalizador leve de rápida absorção que sela pontas duplas, intensifica o brilho e protege contra agressões térmicas.",
-        imagem: "Img/lenzze02.jpg"
-    },
-    {
-        id: 5,
-        nome: "Cronograma Hidratação Profunda",
-        categoria: "tratamento",
-        volume: "1kg",
-        descricao: "Fórmula emoliente para reposição hídrica imediata, combatendo o ressecamento e deixando os fios soltos e sedosos.",
-        imagem: "Img/lenzze02.jpg"
-    },
-    {
-        id: 6,
-        nome: "Fluido Protetor Térmico",
-        categoria: "finalizadores",
-        volume: "250ml",
-        descricao: "Escudo térmico para escova e prancha que facilita o deslize, reduz o tempo de secagem e mantém o alinhamento.",
+        volume: "Linha Profissional",
+        descricao: "Tratamento capilar com argila para equilíbrio, restauração e revitalização dos fios.",
         imagem: "Img/lenzze02.jpg"
     }
 ];
@@ -77,6 +39,7 @@ const videoIntroEl = document.getElementById("video-intro");
 const btnSomVideoEl = document.getElementById("btn-som-video");
 const vitrineVideoBoxEl = document.querySelector(".vitrine-video-box");
 
+let produtosCatalogo = [];
 let categoriaAtiva = "todos";
 let termoBusca = "";
 
@@ -95,8 +58,10 @@ function falarComConsultor() {
     abrirWhatsApp(mensagem);
 }
 
-function solicitarProduto(nomeProduto, volume) {
-    const mensagem = `Olá! Vim pelo catálogo da L'enzze Effective Cosmetics e gostaria de mais informações e valores sobre: ${nomeProduto} (${volume}).`;
+function solicitarProduto(nomeProduto, volume, codigo) {
+    const trechoCodigo = codigo ? ` [Cód: ${codigo}]` : "";
+    const trechoVolume = volume ? ` (${volume})` : "";
+    const mensagem = `Olá! Vim pelo catálogo da L'enzze Effective Cosmetics e gostaria de mais informações e valores sobre: ${nomeProduto}${trechoVolume}${trechoCodigo}.`;
     abrirWhatsApp(mensagem);
 }
 
@@ -133,6 +98,18 @@ function atualizarVisibilidadeVideo(haBuscaOuFiltroAtivo) {
 }
 
 /* ==========================================================================
+   UTILITÁRIO PARA ESCAPAR HTML
+   ========================================================================== */
+function escaparHtml(texto) {
+    return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+/* ==========================================================================
    RENDERIZAÇÃO E FILTRAGEM DOS PRODUTOS
    ========================================================================== */
 function renderizarProdutos() {
@@ -144,11 +121,11 @@ function renderizarProdutos() {
 
     atualizarVisibilidadeVideo(haBuscaOuFiltroAtivo);
 
-    const produtosFiltrados = PRODUTOS.filter((produto) => {
+    const produtosFiltrados = produtosCatalogo.filter((produto) => {
         const correspondeCategoria =
             categoriaAtiva === "todos" || produto.categoria === categoriaAtiva;
 
-        const textoProduto = `${produto.nome} ${produto.descricao} ${produto.volume} ${NOMES_CATEGORIAS[produto.categoria] || ""}`.toLowerCase();
+        const textoProduto = `${produto.codigo || ""} ${produto.nome || ""} ${produto.descricao || ""} ${produto.volume || ""} ${NOMES_CATEGORIAS[produto.categoria] || ""}`.toLowerCase();
         const correspondeBusca =
             !buscaNormalizada || textoProduto.includes(buscaNormalizada);
 
@@ -167,20 +144,26 @@ function renderizarProdutos() {
     listaProdutosEl.innerHTML = produtosFiltrados
         .map((produto) => {
             const rotuloCategoria = NOMES_CATEGORIAS[produto.categoria] || produto.categoria;
-            const nomeSeguro = produto.nome.replace(/'/g, "\\'");
-            const volumeSeguro = produto.volume.replace(/'/g, "\\'");
+            const codigoTexto = produto.codigo ? `Cód: ${produto.codigo}` : "";
+            const subtitulo = [produto.volume, codigoTexto].filter(Boolean).join(" • ");
 
             return `
                 <article class="produto-card">
                     <div class="produto-img-box">
-                        <img src="${produto.imagem}" alt="${produto.nome}" loading="lazy">
-                        <span class="tag-categoria">${rotuloCategoria}</span>
+                        <img src="${escaparHtml(produto.imagem)}" alt="${escaparHtml(produto.nome)}" loading="lazy" onerror="this.onerror=null;this.src='Img/lenzze02.jpg';">
+                        <span class="tag-categoria">${escaparHtml(rotuloCategoria)}</span>
                     </div>
                     <div class="produto-info">
-                        <h3>${produto.nome}</h3>
-                        <span class="produto-volume">${produto.volume}</span>
-                        <p class="produto-desc">${produto.descricao}</p>
-                        <button type="button" class="btn-whatsapp" onclick="solicitarProduto('${nomeSeguro}', '${volumeSeguro}')">
+                        <h3>${escaparHtml(produto.nome)}</h3>
+                        <span class="produto-volume">${escaparHtml(subtitulo)}</span>
+                        <p class="produto-desc">${escaparHtml(produto.descricao)}</p>
+                        <button
+                            type="button"
+                            class="btn-whatsapp"
+                            data-nome="${escaparHtml(produto.nome)}"
+                            data-volume="${escaparHtml(produto.volume)}"
+                            data-codigo="${escaparHtml(produto.codigo)}"
+                        >
                             <span>Solicitar no WhatsApp</span>
                         </button>
                     </div>
@@ -188,6 +171,19 @@ function renderizarProdutos() {
             `;
         })
         .join("");
+}
+
+/* ==========================================================================
+   DELEGAÇÃO DE CLIQUE NOS BOTÕES DO WHATSAPP DOS CARDS
+   ========================================================================== */
+if (listaProdutosEl) {
+    listaProdutosEl.addEventListener("click", (evento) => {
+        const botao = evento.target.closest(".btn-whatsapp");
+        if (!botao) return;
+
+        const { nome, volume, codigo } = botao.dataset;
+        solicitarProduto(nome || "", volume || "", codigo || "");
+    });
 }
 
 /* ==========================================================================
@@ -209,4 +205,23 @@ if (campoBuscaEl) {
     });
 }
 
-renderizarProdutos();
+/* ==========================================================================
+   CARREGAMENTO DO CATÁLOGO (produtos.json)
+   ========================================================================== */
+async function carregarCatalogo() {
+    try {
+        const resposta = await fetch("produtos.json", { cache: "no-store" });
+        if (!resposta.ok) {
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
+        const dados = await resposta.json();
+        produtosCatalogo = Array.isArray(dados) && dados.length > 0 ? dados : PRODUTOS_FALLBACK;
+    } catch (erro) {
+        console.warn("Não foi possível carregar produtos.json, usando fallback:", erro);
+        produtosCatalogo = PRODUTOS_FALLBACK;
+    }
+
+    renderizarProdutos();
+}
+
+carregarCatalogo();
