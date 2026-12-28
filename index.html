@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'enzze Effective Cosmetics | Linha Profissional</title>
-
-    <!-- Fontes do Google (Montserrat e Inter) -->
+    <title>L'enzze Effective Cosmetics | Catálogo Profissional</title>
+    <meta name="description" content="Catálogo digital da L'enzze Effective Cosmetics. Linha profissional para salões, tratamentos, alinhamento, descolorantes, matizadores, coloração e finalizadores.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Folha de Estilos -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +15,7 @@
     <!-- CABEÇALHO -->
     <header class="header">
         <div class="container header-content">
-            <a href="#inicio" class="logo-link">
+            <a href="#" class="logo-link" aria-label="L'enzze Effective Cosmetics">
                 <img src="Img/lenzze02.jpg" alt="Logo L'enzze Effective Cosmetics" class="logo-img">
                 <div class="logo-texto">
                     <span class="marca-nome">L'ENZZE</span>
@@ -27,108 +24,109 @@
             </a>
 
             <nav class="nav-menu">
-                <a href="#inicio">Início</a>
-                <a href="#produtos">Catálogo</a>
+                <a href="#catalogo">Catálogo</a>
                 <a href="#diferenciais">Diferenciais</a>
-                <a href="#contato" class="btn-nav">Falar com Consultor</a>
+                <a href="#contato" class="btn-nav">Atendimento</a>
             </nav>
         </div>
     </header>
 
-    <!-- BANNER PRINCIPAL (HERO VERDE ESMERALDA COM IMAGEM) -->
-    <section id="inicio" class="hero">
+    <!-- HERO SECTION -->
+    <section class="hero">
         <div class="container hero-grid">
             <div class="hero-content">
-                <span class="badge">USO EXCLUSIVO PROFISSIONAL</span>
-                <h1>Alta performance e tecnologia para transformar resultados no seu salão.</h1>
-                <p>Conheça a linha completa da L'enzze Effective Cosmetics. Fórmulas desenvolvidas para cabeleireiros(as) que buscam brilho intenso, alinhamento perfeito e tratamento profundo.</p>
+                <span class="badge">LINHA PROFISSIONAL • CATÁLOGO B2B</span>
+                <h1>Alta performance capilar para salões e especialistas.</h1>
+                <p>
+                    Soluções desenvolvidas para resultados reais em tratamento, alinhamento,
+                    descoloração, matização, coloração e finalização. Solicite cotações e
+                    atendimento direto pelo WhatsApp.
+                </p>
                 <div class="hero-acoes">
-                    <a href="#produtos" class="btn-primario">Ver Catálogo de Produtos</a>
-                    <button type="button" class="btn-secundario btn-wpp-estilo" onclick="falarComConsultor()">
-                        <svg class="wpp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.24.6.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
-                        <span>Atendimento no WhatsApp</span>
+                    <a href="#catalogo" class="btn-primario">Explorar Catálogo</a>
+                    <button type="button" class="btn-secundario" onclick="falarComConsultor()">
+                        <svg viewBox="0 0 32 32" class="wpp-icon" aria-hidden="true">
+                            <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.73 6.5L3.4 28.6l6.28-1.31A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.97 0-3.9-.53-5.59-1.53l-.4-.24-3.73.78.79-3.64-.26-.42A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.05c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+                        </svg>
+                        <span>Falar com Consultor</span>
                     </button>
                 </div>
             </div>
 
             <div class="hero-media">
-                <img src="Img/lenzze01.jpg" alt="Presença da L'enzze em vários estados do Brasil" class="hero-imagem">
+                <img src="Img/lenzze01.jpg" alt="Linha profissional L'enzze Effective Cosmetics" class="hero-imagem">
             </div>
         </div>
     </section>
 
     <!-- VITRINE DE PRODUTOS -->
-    <section id="produtos" class="produtos-section">
+    <main id="catalogo" class="produtos-section">
         <div class="container">
             <div class="section-header">
-                <h2>Nossa Linha Profissional</h2>
-                <p>Selecione o produto desejado e solicite valores ou condições especiais diretamente pelo WhatsApp.</p>
+                <h2>Catálogo de Produtos</h2>
+                <p>Filtre por categoria ou pesquise por nome, código ou volume para solicitar atendimento.</p>
             </div>
 
             <!-- Filtros por categoria -->
-            <div class="filtros">
+            <div class="filtros" role="tablist" aria-label="Categorias de produtos">
                 <button type="button" class="filtro-btn ativo" data-categoria="todos">Todos</button>
                 <button type="button" class="filtro-btn" data-categoria="tratamento">Tratamento</button>
                 <button type="button" class="filtro-btn" data-categoria="alinhamento">Alinhamento</button>
                 <button type="button" class="filtro-btn" data-categoria="descolorante">Descolorante</button>
                 <button type="button" class="filtro-btn" data-categoria="finalizadores">Finalizadores</button>
+                <button type="button" class="filtro-btn" data-categoria="matizadores">Matizadores</button>
+                <button type="button" class="filtro-btn" data-categoria="coloracao">Coloração</button>
+                <button type="button" class="filtro-btn" data-categoria="outros">Outros</button>
             </div>
 
-            <!-- Campo de busca rápida -->
+            <!-- Campo de busca -->
             <div class="busca-box">
                 <input
                     type="search"
                     id="campo-busca"
                     class="busca-input"
-                    placeholder="Buscar produto por nome, ativo ou volume..."
-                    aria-label="Buscar produto"
+                    placeholder="Buscar por nome, código (ex: PR005), volume..."
+                    aria-label="Buscar produtos"
                 >
             </div>
 
-            <!-- VÍDEO DE INTRODUÇÃO (LOGO ABAIXO DA BARRA DE PESQUISA) -->
+            <!-- Vídeo institucional vertical (oculta automaticamente ao filtrar ou buscar) -->
             <div class="vitrine-video-box">
                 <div class="video-frame">
                     <video
                         id="video-intro"
                         src="Img/VID-20261214-WA0324.mp4"
-                        poster="Img/lenzze02.jpg"
                         autoplay
                         muted
                         loop
                         playsinline
                         preload="metadata"
-                    >
-                        Seu navegador não suporta a reprodução de vídeo.
-                    </video>
-
-                    <span class="video-tag">Qualidade L'enzze</span>
-
-                    <button type="button" id="btn-som-video" class="btn-som-video" aria-label="Ativar ou desativar som do vídeo">
-                        🔇 Ativar som
-                    </button>
+                    ></video>
+                    <span class="video-tag">Apresentação L'enzze</span>
+                    <button type="button" id="btn-som-video" class="btn-som-video">🔇 Ativar som</button>
                 </div>
             </div>
 
-            <!-- GRID PREENCHIDO DINAMICAMENTE PELO JAVASCRIPT -->
-            <div class="produtos-grid" id="lista-produtos"></div>
+            <!-- Grade dinâmica de produtos (carregada via produtos.json + script.js) -->
+            <div id="lista-produtos" class="produtos-grid"></div>
         </div>
-    </section>
+    </main>
 
-    <!-- DIFERENCIAIS DA MARCA -->
+    <!-- DIFERENCIAIS -->
     <section id="diferenciais" class="diferenciais-section">
         <div class="container">
             <div class="diferenciais-grid">
                 <div class="diferencial-item">
-                    <h3>Fórmulas de Alta Performance</h3>
-                    <p>Desenvolvidas com ativos selecionados para entregar rendimento e resultado imediato no lavatório.</p>
+                    <h3>Formulação de Salão</h3>
+                    <p>Ativos selecionados para rendimento, estabilidade técnica e acabamento profissional.</p>
                 </div>
                 <div class="diferencial-item">
-                    <h3>Atendimento Direto ao Profissional</h3>
-                    <p>Suporte personalizado via WhatsApp para tirar dúvidas técnicas e montar o pedido ideal para seu salão.</p>
+                    <h3>Portfólio Completo</h3>
+                    <p>Do preparo e reconstrução aos matizadores, coloração, kits Home Care e finalizadores.</p>
                 </div>
                 <div class="diferencial-item">
-                    <h3>Segurança e Qualidade</h3>
-                    <p>Produtos regularizados e testados para garantir a saúde da fibra capilar das suas clientes.</p>
+                    <h3>Pedido Ágil via WhatsApp</h3>
+                    <p>Envie a consulta com nome e código do produto em um clique para agilizar o atendimento.</p>
                 </div>
             </div>
         </div>
@@ -139,30 +137,33 @@
         <div class="container footer-content">
             <div class="footer-marca">
                 <h3>L'ENZZE EFFECTIVE COSMETICS</h3>
-                <p>Cosméticos profissionais de alta performance.</p>
+                <p>Catálogo digital profissional • Atendimento direto com consultoria.</p>
             </div>
+
             <div class="footer-links">
-                <a href="https://www.instagram.com/lenzzeeffectivecosmetics/" target="_blank" rel="noopener noreferrer">
-                    Instagram Oficial (@lenzzeeffectivecosmetics)
-                </a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#diferenciais">Diferenciais</a>
                 <button type="button" class="btn-footer-wpp" onclick="falarComConsultor()">
-                    <svg class="wpp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.24.6.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
-                    <span>Falar no WhatsApp</span>
+                    <svg viewBox="0 0 32 32" class="wpp-icon" aria-hidden="true">
+                        <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.73 6.5L3.4 28.6l6.28-1.31A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.97 0-3.9-.53-5.59-1.53l-.4-.24-3.73.78.79-3.64-.26-.42A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.05c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+                    </svg>
+                    <span>WhatsApp Oficial</span>
                 </button>
             </div>
         </div>
         <div class="footer-copy">
-            <p>&copy; 2026 L'enzze Effective Cosmetics. Todos os direitos reservados.</p>
+            © 2026 L'enzze Effective Cosmetics. Todos os direitos reservados.
         </div>
     </footer>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <button type="button" class="whatsapp-float" onclick="falarComConsultor()" title="Falar no WhatsApp" aria-label="Falar no WhatsApp">
-        <svg class="wpp-icon wpp-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.07c-.24.68-1.4 1.3-1.92 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.24.6.82 2.01.89 2.16.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <button type="button" class="whatsapp-float" onclick="falarComConsultor()" aria-label="Atendimento no WhatsApp">
+        <svg viewBox="0 0 32 32" class="wpp-icon-lg" aria-hidden="true">
+            <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.73 6.5L3.4 28.6l6.28-1.31A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.97 0-3.9-.53-5.59-1.53l-.4-.24-3.73.78.79-3.64-.26-.42A10.74 10.74 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.05c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.76.27-1.41.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+        </svg>
         <span>WhatsApp</span>
     </button>
 
-    <!-- Arquivo JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
